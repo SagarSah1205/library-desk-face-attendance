@@ -4,12 +4,12 @@ A web app that lets library members **sign up with their face, check in and out 
 
 ## Screenshots
 
-![Admin dashboard](screenshots/AdminDashboard.png)
-![Dashboard](screenshots/Dashboard.png)
-![User dashboard](screenshots/UserDashboard.png)
-![AI Assistant Study Helper](screenshots/AIAssistantStudyHelper.png)
-![Attendance report](screenshots/AttendanceReport.png)
-![Admin SignUp](screenshots/SignUp.png)
+![Admin dashboard](Screenshots/AdminDashboard.png)
+![Dashboard](Screenshots/Dashboard.png)
+![User dashboard](Screenshots/UserDashboard.png)
+![AI Assistant Study Helper](Screenshots/AIAssistantStudyHelper.png)
+![Attendance report](Screenshots/AttendanceReport.png)
+![Admin SignUp](Screenshots/SignUp.png)
 
 ## Features
 
