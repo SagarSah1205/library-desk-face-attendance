@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Your library, signed in with your face</h1>
+<p class="lede">Create your own account in under a minute, then check in and out, track your hours, and get book picks and study plans.</p>
+<div class="grid">
+<a class="tile in" href="{{ url_for('signup') }}"><b>New here? Sign up</b><span>Enter your name and capture your face once.</span></a>
+<a class="tile" href="{{ url_for('student') }}"><b>Student sign in</b><span>Look at the camera to open your space.</span></a>
+<a class="tile" href="{{ url_for('login') }}"><b>Librarian sign in</b><span>Manage readers and view all reports.</span></a>
+</div>{% endblock %}

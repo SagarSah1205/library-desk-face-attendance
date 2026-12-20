@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'My attendance' if locked else 'Attendance report' }}</h1>
+{% if not locked %}<form method="get" style="max-width:320px"><label for="s">Reader</label>
+<select id="s" name="visitor" onchange="this.form.submit()"><option value="">All readers</option>
+{% for p in visitors %}<option value="{{ p.id }}" {{ 'selected' if p.id==vid }}>{{ p.name }} (ID {{ p.id }})</option>{% endfor %}</select></form>{% endif %}
+<div class="stats"><div class="stat"><b>{{ stats.visits }}</b>visits</div><div class="stat"><b>{{ stats.days }}</b>days attended</div><div class="stat"><b>{{ stats.avg }}</b>average stay</div></div>
+<div class="scroll"><table><tr><th>Name</th><th>Date</th><th>In</th><th>Out</th><th>Time inside</th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.visit_date }}</td><td>{{ r.in_time }}</td><td>{{ r.out_time or 'Still inside' }}</td><td>{{ hms(r.duration) }}</td></tr>
+{% else %}<tr><td colspan="5">No visits recorded yet. Check in to see your first visit here.</td></tr>{% endfor %}</table></div>
+{% endblock %}

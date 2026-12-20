@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>Study helper</h1>
+<p class="lede">Hi {{ who }}. Pick what you need, then describe a topic, mood or goal.</p>
+<div class="tabs"><button id="t1">Find books</button><button id="t2" class="alt">Study roadmap</button></div>
+<div class="chat" id="chat"><div class="msg bot">Choose a mode above and tell me what you are after, for example "cozy mystery novels" or "GATE preparation".</div></div>
+<div class="send"><input id="q" placeholder="Genre, topic or mood"><button id="go">Send</button></div>
+{% endblock %}
+{% block script %}<script>
+let kind='books';const chat=document.getElementById('chat'),q=document.getElementById('q'),go=document.getElementById('go');
+const t1=document.getElementById('t1'),t2=document.getElementById('t2');
+function mode(k){kind=k;t1.className=k=='books'?'':'alt';t2.className=k=='books'?'alt':'';q.placeholder=k=='books'?'Genre, topic or mood':'Exam or goal, e.g. UPSC'}
+t1.onclick=()=>mode('books');t2.onclick=()=>mode('roadmap');
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function send(){const m=q.value.trim();if(!m)return;q.value='';add(m,'me');go.disabled=true;
+  const w=add('Thinking...','bot');const r=await post('/api/ask',{kind,message:m});w.textContent=r.text;go.disabled=false;chat.scrollTop=chat.scrollHeight}
+go.onclick=send;q.onkeydown=e=>{if(e.key==='Enter')send()};
+</script>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="panel"><h2>{{ title }}</h2>
+<form method="post"><label for="u">Username</label><input id="u" name="username" required autofocus>
+<label for="p">Password</label><input id="p" name="password" type="password" required minlength="6">
+<button>{{ button }}</button>{% if alt %} <a class="btn alt" href="{{ url_for(alt[0]) }}">{{ alt[1] }}</a>{% endif %}</form></div>
+{% endblock %}

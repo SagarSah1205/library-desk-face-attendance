@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block body %}
+<h1>Register a reader</h1>
+<p class="lede">Enter the details, then keep your face in view and turn your head slightly while 30 samples are captured.</p>
+<div class="panel wide"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div><label for="vid">Visitor ID (number)</label><input id="vid" type="number" min="1"></div>
+<div><label for="nm">Full name</label><input id="nm"></div></div>
+<div class="cam" style="margin-top:18px"><video id="v" playsinline muted></video></div>
+<progress id="pg" value="0" max="30"></progress>
+<div id="st" class="status">Fill in the details and select Start capture.</div>
+<button id="go">Start capture</button></div>
+{% endblock %}
+{% block script %}<script>
+const v=document.getElementById('v'),st=document.getElementById('st'),pg=document.getElementById('pg'),go=document.getElementById('go');
+const say=(t,c='')=>{st.textContent=t;st.className='status '+c};
+startCam(v).then(ok=>{if(!ok)say('Camera blocked. Allow camera access in Chrome and reload.','bad')});
+go.onclick=async()=>{
+  const vid=document.getElementById('vid').value,name=document.getElementById('nm').value;
+  if(!vid||!name.trim())return say('Enter an ID and a name first.','bad');
+  go.disabled=true;pg.value=0;let n=0,tries=0;
+  while(n<30&&tries<150){tries++;
+    const r=await post('/api/enroll',{visitor_id:vid,name,image:snap(v)});
+    if(r.ok===false&&r.msg){say(r.msg,'bad');go.disabled=false;return}
+    if(r.ok){n++;pg.value=n;say(`Captured ${n} of 30`)}else say('No face found. Face the camera in good light.','bad');
+    await new Promise(s=>setTimeout(s,250));}
+  if(n<30){say('Not enough clear samples. Try again.','bad');go.disabled=false;return}
+  say('Training the recogniser...');const t=await post('/api/train',{});
+  say(t.msg,t.ok?'ok':'bad');go.disabled=false;
+};
+</script>{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block body %}
+<h1>Create your account</h1>
+<p class="lede">Enter your name, then keep your face in the camera and turn your head slightly while 30 photos are taken. They are used only to recognise you at this library.</p>
+<div class="panel wide"><label for="nm">Full name</label><input id="nm" autocomplete="name">
+<div class="cam" style="margin-top:18px"><video id="v" playsinline muted></video></div>
+<progress id="pg" value="0" max="30"></progress>
+<div id="st" class="status">Enter your name and select Create my account.</div>
+<button id="go">Create my account</button> <a class="btn alt" href="{{ url_for('student') }}">I already have an account</a></div>
+{% endblock %}
+{% block script %}<script>
+const v=document.getElementById('v'),st=document.getElementById('st'),pg=document.getElementById('pg'),go=document.getElementById('go');
+const say=(t,c='')=>{st.textContent=t;st.className='status '+c};
+startCam(v).then(ok=>{if(!ok)say('Camera blocked. Allow camera access in Chrome and reload.','bad')});
+go.onclick=async()=>{
+  const name=document.getElementById('nm').value;
+  if(name.trim().length<2)return say('Enter your full name first.','bad');
+  go.disabled=true;pg.value=0;
+  const s=await post('/api/signup/start',{name});
+  if(!s.ok){say(s.msg,'bad');go.disabled=false;return}
+  let n=0,tries=0;
+  while(n<30&&tries<150){tries++;
+    const r=await post('/api/signup/frame',{image:snap(v)});
+    if(r.ok===false&&r.msg){say(r.msg,'bad');go.disabled=false;return}
+    if(r.ok){n++;pg.value=n;say(`Captured ${n} of 30`)}else say('No face found. Face the camera in good light.','bad');
+    await new Promise(x=>setTimeout(x,250));}
+  say('Creating your account...');
+  const f=await post('/api/signup/finish',{});
+  say(f.msg,f.ok?'ok':'bad');
+  if(f.ok)setTimeout(()=>location.href=f.redirect,2200);else go.disabled=false;
+};
+</script>{% endblock %}

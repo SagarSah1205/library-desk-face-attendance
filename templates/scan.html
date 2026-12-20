@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ title }}</h1><p class="lede">{{ hint }}</p>
+<div class="panel wide"><div class="cam"><video id="v" playsinline muted></video></div>
+<div id="st" class="status">Starting camera...</div></div>
+{% endblock %}
+{% block script %}<script>
+const v=document.getElementById('v'),st=document.getElementById('st');
+const say=(t,c='')=>{st.textContent=t;st.className='status '+c};
+let busy=false;
+async function tick(){
+  if(busy)return;busy=true;
+  try{const r=await post('{{ endpoint }}',{image:snap(v)});
+    say((r.name?r.name+': ':'')+r.msg,r.ok?'ok':'bad');
+    if(r.redirect){setTimeout(()=>location.href=r.redirect,700);return}
+    if(r.ok){await new Promise(s=>setTimeout(s,4000))}
+  }catch(e){say('Connection problem. Retrying...','bad')}
+  busy=false;
+}
+startCam(v).then(ok=>{if(!ok)return say('Camera blocked. Allow camera access in Chrome and reload.','bad');
+  say('Looking for a face...');setInterval(tick,1500)});
+</script>{% endblock %}

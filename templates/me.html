@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Welcome, {{ session.student }}</h1>
+<p class="lede">Reader ID {{ rid }}. {% if inside %}You are checked in right now.{% else %}You are not checked in.{% endif %}</p>
+<div class="stats"><div class="stat"><b>{{ stats.visits }}</b>visits</div><div class="stat"><b>{{ stats.days }}</b>days attended</div><div class="stat"><b>{{ stats.avg }}</b>average stay</div></div>
+<div class="grid">
+<a class="tile in" href="{{ url_for('scan_page', mode='in') }}"><b>Check in</b><span>Scan your face when you arrive.</span></a>
+<a class="tile out" href="{{ url_for('scan_page', mode='out') }}"><b>Check out</b><span>Scan your face when you leave.</span></a>
+<a class="tile" href="{{ url_for('report') }}"><b>My attendance</b><span>Every visit and the time you spent.</span></a>
+<a class="tile" href="{{ url_for('assistant') }}"><b>Study helper</b><span>Book picks and exam roadmaps.</span></a>
+</div>{% endblock %}

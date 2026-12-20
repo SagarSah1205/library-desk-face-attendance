@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Library Desk{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<div class="top"><a class="brand" href="/">Library Desk</a>
+<nav>{% if session.admin %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('report') }}">Reports</a><a href="{{ url_for('assistant') }}">Study helper</a><a href="{{ url_for('logout') }}">Sign out</a>
+{% elif session.student_id %}<a href="{{ url_for('me') }}">My space</a><a href="{{ url_for('report') }}">My attendance</a><a href="{{ url_for('assistant') }}">Study helper</a><a href="{{ url_for('logout') }}">Sign out</a>
+{% else %}<a href="{{ url_for('signup') }}">Sign up</a><a href="{{ url_for('student') }}">Student sign in</a><a href="{{ url_for('login') }}">Admin</a>{% endif %}</nav></div>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='cam.js') }}"></script>
+{% block script %}{% endblock %}
+</body></html>

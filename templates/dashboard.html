@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Good to see you, {{ session.admin }}</h1>
+<p class="lede">Run the front desk: register readers, record who comes and goes, and review attendance.</p>
+<div class="stats"><div class="stat"><b>{{ inside }}</b>inside now</div><div class="stat"><b>{{ today }}</b>visits today</div><div class="stat"><b>{{ people }}</b>registered readers</div></div>
+<div class="grid">
+<a class="tile in" href="{{ url_for('scan_page', mode='in') }}"><b>Check in</b><span>Scan a face to log arrival.</span></a>
+<a class="tile out" href="{{ url_for('scan_page', mode='out') }}"><b>Check out</b><span>Scan a face to log departure.</span></a>
+<a class="tile" href="{{ url_for('enroll') }}"><b>Register a reader</b><span>Capture face samples and train.</span></a>
+<a class="tile" href="{{ url_for('report') }}"><b>Attendance report</b><span>Visits, days and average hours.</span></a>
+<a class="tile" href="{{ url_for('assistant') }}"><b>Study helper</b><span>Book picks and exam roadmaps.</span></a>
+</div>{% endblock %}
